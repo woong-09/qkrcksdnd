@@ -1,37 +1,42 @@
-# RRD · 교내 프로그램 통합
+# RRD · 학교 안의 모든 기회
 
-HTML, CSS, Vanilla JavaScript로 만든 PC·모바일 반응형 웹앱입니다. GitHub Pages에서 정적 파일을 제공하고 Supabase PostgreSQL에 프로그램 정보를 공유 저장합니다. 외부 JS 라이브러리는 사용하지 않습니다.
+PC와 모바일에서 교내 프로그램을 함께 찾고 등록하는 반응형 웹앱입니다. GitHub Pages와 Supabase를 사용하며 프레임워크나 외부 JavaScript 라이브러리 없이 동작합니다.
 
-## 기능
+서비스: https://woong-09.github.io/qkrcksdnd/
 
-- 프로그램명, 활동 일정, 신청 기간과 마감 시간 조회
-- 외부 신청 페이지 열기
-- 로그인 없는 프로그램 등록과 수정
-- 요청 중 중복 저장 방지, 입력 검증, 저장 실패 시 입력 유지
+## 프로그램과 신청
 
-## Supabase 연결
+- 과목과 대상 학년을 여러 개 선택해 등록·수정할 수 있습니다.
+- 신청 링크는 선택 입력입니다. 링크가 없으면 담당 선생님 등 신청 방법을 적습니다.
+- 신청 링크가 있는 프로그램은 신청 페이지로 이동하고, 없는 프로그램은 상세 정보의 안내를 따릅니다.
+- 활동 시작·종료일과 시간·장소, 신청 시작일과 마감 날짜·시간을 저장합니다.
+- ‘예시’ 표시는 실제 운영 정보와 구별하기 위한 것으로 수정 화면에서 해제할 수 있습니다.
 
-1. Supabase 프로젝트의 SQL Editor에서 `schema.sql`을 실행합니다.
-2. `config.js`의 `supabaseUrl`에 Project URL, `supabaseKey`에 공개용 Publishable key 또는 legacy anon key를 입력합니다. **secret/service_role 키는 절대 사용하지 않습니다.** 이 파일은 방문자 모두에게 공개됩니다.
-3. 개발용 예시가 필요하면 `seed.sql`을 선택적으로 실행합니다. 신청 링크는 실제 링크로 변경하세요. 운영 데이터가 필요하면 예시를 넣지 않아도 됩니다.
-4. 서로 다른 브라우저에서 등록·수정한 후 새로고침해 같은 정보가 나오는지 확인합니다.
+## 필터와 캘린더
 
-설정이 비어 있으면 예시 3개를 미리보기로만 표시합니다. 저장 성공을 표시하거나 localStorage로 대체하지 않습니다. Supabase 연결 실패 시 예시 데이터로 바꾸지 않고 오류를 표시합니다.
+- 과목·학년은 각각 복수 선택합니다. 선택하지 않은 항목은 전체로 취급합니다.
+- 과목 안에서는 OR, 학년 안에서도 OR, 두 종류의 조건 사이에서는 AND로 필터링합니다.
+- 캘린더와 목록이 같은 필터를 사용하며 보기 전환 시 선택을 유지합니다.
+- 캘린더에서 신청 기간/활동 기간을 전환하고 이전·다음 달 및 오늘로 이동할 수 있습니다.
+- 시작일과 종료일을 모두 포함해 연속 막대를 그립니다. 주를 넘어가도 과목 색과 프로그램의 행을 유지하며, 겹치는 기간은 다른 행에 배치합니다.
+- 모바일 캘린더는 날짜와 막대가 작아지지 않도록 가로 스크롤을 지원합니다. 날짜 막대를 누르면 전체 제목과 상세 정보를 볼 수 있습니다.
+- 날짜 계산은 UTC 기반 날짜 단위로 처리하며 입력한 마감 시각을 다른 시간대로 변환하지 않습니다. ‘오늘’은 한국 시간을 사용합니다.
 
-### 데이터와 권한
+## Supabase 설정
 
-`programs` 테이블의 데이터 필드는 `id`, `title`, `activity_date`, `application_start`, `application_deadline`, `application_url`입니다. 마감 시간은 입력한 현지 시각을 그대로 보존하며 시간대 변환을 하지 않습니다.
+`config.js`에는 브라우저 공개용 Project URL과 Publishable key만 들어 있습니다. secret/service_role 키는 절대 넣지 않습니다.
 
-RRD 요구사항대로 모든 방문자는 조회·등록·수정할 수 있습니다. RLS를 켜고 해당 작업만 허용하며 방문자의 삭제와 id 변경은 허용하지 않습니다. 공개 키 자체로 쓰기 권한이 보호되는 것은 아닙니다. 공개 편집 정책이므로 URL을 아는 누구든 기존 정보를 수정할 수 있습니다. 개인정보나 비공개 정보를 등록하지 마세요.
+새 데이터베이스에서는 `schema.sql`을 실행합니다. 기존 초기 버전은 `updates/calendar_filters.sql`로 업그레이드합니다. 현재 연결된 프로젝트에는 업그레이드가 적용되어 있습니다. `seed.sql`은 국어·수학·영어·과학·사회·정보·예체능·진로별 가상 예시 2개씩을 넣습니다. 같은 ID가 있으면 덮어쓰지 않습니다.
 
-## GitHub Pages 배포
+RLS를 활성화하고 방문자의 조회·등록·프로그램 정보 수정만 허용합니다. 삭제와 ID 수정은 허용하지 않습니다. 로그인 없는 공개 편집 정책이므로 모든 방문자가 프로그램 정보를 수정할 수 있습니다. 실제 운영 정보를 입력할 때 ‘예시’ 표시와 신청 방법을 확인해 주세요.
 
-저장소 **Settings → Pages → Build and deployment → Source → GitHub Actions**를 선택합니다. `.github/workflows/pages.yml`이 `main`의 변경 사항을 자동 배포합니다. 배포 URL은 Actions의 `github-pages` 환경에서 확인할 수 있습니다.
+## 배포와 테스트
 
-정적 사이트 파일은 저장소 루트의 `index.html`, `style.css`, `script.js`, `config.js`입니다. 모든 자산은 상대 경로를 사용하므로 프로젝트 Pages 주소 아래에서도 동작합니다. 워크플로는 이 네 파일만 업로드하므로 SQL, 문서, 테스트 파일은 배포 산출물에 포함되지 않습니다.
+저장소 루트의 `index.html`, `style.css`, `script.js`, `config.js`만 GitHub Pages 배포 산출물에 포함됩니다. 상대 경로를 사용하므로 프로젝트 주소에서도 동작합니다. `.github/workflows/pages.yml`이 배포를 처리합니다.
 
-## 검증
+```
+node --check script.js
+node --test tests/api.test.cjs
+```
 
-`node --test tests/api.test.cjs`로 Supabase 요청 방식, 공유 데이터 재조회, 입력 검증, 오류 처리와 공개 키 헤더를 검증합니다. `node --check script.js`로 구문을 검사합니다. 실제 Supabase 연결과 기기 간 공유 검증에는 프로젝트 설정이 필요합니다.
-
-공식 문서: [Supabase REST API](https://supabase.com/docs/guides/api), [공개 키와 보안](https://supabase.com/docs/guides/getting-started/api-keys), [GitHub Pages 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+테스트는 선택적 신청 링크, 다중 선택 필터, 기간 교차·겹침·하루 일정, 윤년, 활동/신청 기간 분리, 예시 데이터, 공유 API 등록·수정·재조회를 검증합니다. 실제 서버와 배포된 화면에서도 확인합니다.

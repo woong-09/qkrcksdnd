@@ -1,0 +1,15 @@
+begin;
+alter table public.programs alter column application_url drop not null;
+alter table public.programs drop constraint programs_application_url_check;
+alter table public.programs add constraint programs_application_url_check check (application_url is null or (length(application_url) <= 2048 and application_url ~* '^https?://[^[:space:]]+$'));
+alter table public.programs add column application_method text not null default '' check (length(application_method) <= 500);
+alter table public.programs add column subjects text[] not null default '{}' check (subjects <@ array['국어','수학','영어','과학','사회','정보','예체능','진로']::text[] and cardinality(subjects) <= 8 and array_position(subjects,null) is null);
+alter table public.programs add column grades integer[] not null default '{1,2,3}' check (grades <@ array[1,2,3] and cardinality(grades) between 1 and 3 and array_position(grades,null) is null);
+alter table public.programs add column activity_start date;
+alter table public.programs add column activity_end date;
+alter table public.programs add column activity_time text not null default '' check (length(activity_time) <= 120);
+alter table public.programs add column is_example boolean not null default false;
+alter table public.programs add constraint programs_activity_period check ((activity_start is null and activity_end is null) or (activity_start is not null and activity_end is not null and activity_end >= activity_start));
+alter table public.programs add constraint programs_application_instructions check (application_url is not null or length(btrim(application_method)) > 0);
+grant update (application_method,subjects,grades,activity_start,activity_end,activity_time,is_example) on public.programs to anon,authenticated;
+commit;

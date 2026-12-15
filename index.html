@@ -1,65 +1,63 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6750d9">
-  <meta name="description" content="학교 안의 새로운 기회. 교내 행사, 교육 프로그램, 대회의 일정과 신청 정보를 한곳에서 확인하세요.">
-  <title>RRD · 교내 프로그램 모아보기</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%236750d9'/%3E%3Ctext x='17' y='47' fill='white' font-family='sans-serif' font-size='42' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./config.js?v=supabase-1"></script>
-  <script defer src="./script.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7145eb">
+<meta name="description" content="교내 프로그램을 과목과 학년별로 찾아보고, 신청 기간과 활동 일정을 캘린더에서 확인하세요.">
+<title>RRD · 나의 다음 경험</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237145eb'/%3E%3Ctext x='17' y='47' fill='white' font-family='sans-serif' font-size='42' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css?v=calendar-2"><script defer src="./config.js?v=supabase-1"></script><script defer src="./script.js?v=calendar-2"></script>
 </head>
 <body>
-  <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/></symbol>
-    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="pen" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5v15m0-15C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Z"/></symbol>
-    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z"/></symbol>
-    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></symbol>
-    <symbol id="atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-  </svg>
-  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <aside class="sidebar">
-    <a class="brand" href="./" aria-label="RRD 홈"><span class="brand-mark">R<span></span></span><span>RRD<small>학교 안의 모든 기회</small></span></a>
-    <div class="nav-caption">WORKSPACE</div>
-    <nav aria-label="주 메뉴"><button class="nav-item" id="home" aria-current="page"><svg><use href="#grid"/></svg>프로그램 모아보기</button></nav>
-    <div class="sidebar-note"><svg><use href="#book"/></svg><strong>함께 채우는 학교생활</strong><p>알고 있는 교내 프로그램을<br>친구들에게 소개해 주세요.</p></div>
-    <div class="sidebar-footer">RRD <span>교내 프로그램 통합</span></div>
-  </aside>
-  <div class="app-shell">
-    <header class="topbar"><span>교내 프로그램 통합</span><span class="topbar-right"><svg><use href="#spark"/></svg>가능성을 발견하는 공간</span></header>
-    <main id="main" tabindex="-1">
-      <section id="browse" aria-labelledby="page-title">
-        <div class="page-heading"><div><p class="eyebrow">CAMPUS PROGRAMS</p><h1 id="page-title">프로그램 모아보기</h1><p class="page-description">놓치고 싶지 않은 학교 안의 경험, 한곳에서 만나보세요.</p></div><button class="button primary" id="add"><svg><use href="#plus"/></svg>프로그램 등록</button></div>
-        <div class="hero"><div class="hero-copy"><span class="hero-kicker">작은 관심이, 새로운 시작이 되도록</span><h2>나의 다음 경험을<br>발견해 보세요.</h2><p>행사부터 특강, 대회까지.<br>일정을 확인하고 나에게 맞는 프로그램에 참여하세요.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-star star-one">✦</span><span class="art-star star-two">✦</span><div class="art-ticket"><div class="ticket-top"><span>YOUR NEXT EXPERIENCE</span><svg><use href="#spark"/></svg></div><div class="ticket-icon"><svg><use href="#book"/></svg></div><div class="ticket-title">새로운 가능성</div><div class="ticket-line"></div><div class="ticket-bottom"><span>CAMPUS LIFE</span><span>RRD</span></div></div><div class="floating-icon"><svg><use href="#calendar"/></svg></div><div class="floating-check"><svg><use href="#check"/></svg></div></div></div>
-        <div id="connection-notice" class="notice" role="status" hidden></div>
-        <div class="list-heading"><h2>전체 프로그램 <span id="count">0</span></h2><p>일정과 신청 기간을 확인해 주세요</p></div>
-        <div id="load-error" class="error-panel" role="alert" hidden><p id="load-error-text"></p><button id="retry" class="button secondary">다시 불러오기</button></div>
-        <div id="cards" aria-busy="true"><p class="empty-state">프로그램을 불러오고 있어요.</p></div>
-        <div class="list-footnote"><svg><use href="#book"/></svg>신청하기를 누르면 해당 프로그램의 외부 신청 페이지로 이동합니다.</div>
-      </section>
-      <section id="editor" aria-labelledby="editor-title" hidden>
-        <button class="back-button" id="back"><svg><use href="#chevron"/></svg>프로그램 목록</button>
-        <div class="editor-intro"><p class="eyebrow">CAMPUS PROGRAMS</p><h1 id="editor-title">프로그램 등록</h1><p class="page-description" id="editor-description">새로운 기회를 함께 나눠 주세요.</p></div>
-        <div class="editor-layout"><form id="program-form"><div class="form-heading"><h2>프로그램 정보</h2><p><span class="required">*</span> 필수 입력</p></div>
-          <label for="title">프로그램명 <span class="required">*</span></label><input id="title" name="title" maxlength="120" placeholder="예) 교내 AI 활용 경진대회" required>
-          <label for="activity_date">활동 일정 <span class="required">*</span></label><input id="activity_date" name="activity_date" maxlength="200" placeholder="예) 2026.12.28 14:00~16:00" required><p class="field-hint">날짜와 시간을 자유롭게 입력해 주세요.</p>
-          <div class="date-fields"><div><label for="application_start">신청 시작일 <span class="required">*</span></label><input id="application_start" name="application_start" type="date" required></div><div><label for="application_deadline">신청 마감 날짜 및 시간 <span class="required">*</span></label><input id="application_deadline" name="application_deadline" type="datetime-local" required></div></div>
-          <label for="application_url">신청 링크 <span class="required">*</span></label><input id="application_url" name="application_url" type="url" maxlength="2048" placeholder="https://" required><p class="field-hint">프로그램 신청 페이지의 전체 주소를 입력해 주세요.</p>
-          <p id="form-error" class="form-error" role="alert" hidden></p><div class="form-actions"><button class="button secondary" type="button" id="cancel">취소</button><button class="button primary" type="submit" id="save">저장하기</button></div>
-        </form><aside class="editor-help"><span class="help-icon"><svg><use href="#book"/></svg></span><h2>좋은 정보가<br>더 많은 기회로.</h2><p>입력한 정보는 모든 방문자가<br>함께 확인할 수 있어요.</p><div></div><p>저장하기 전에 활동 일정과<br>신청 마감 시간, 신청 링크를<br>한 번 더 확인해 주세요.</p></aside></div>
-      </section>
-      <footer class="page-footer"><span>RRD <span>교내 프로그램 통합</span></span><span>우리의 학교생활을 조금 더 풍성하게.</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" hidden><svg><use href="#check"/></svg><span></span></div>
-  <template id="program-template"><article class="program-card"><div class="program-icon" aria-hidden="true"><svg><use/></svg></div><div class="program-content"><h3></h3><dl><div><dt><svg><use href="#calendar"/></svg>활동 일정</dt><dd class="activity"></dd></div><div><dt><svg><use href="#clock"/></svg>신청 기간</dt><dd class="period"></dd></div></dl></div><div class="card-actions"><button class="edit-button"><svg><use href="#pen"/></svg>수정</button><a class="button apply-button" target="_blank" rel="noopener noreferrer">신청하기</a></div></article></template>
-</body>
-</html>
+<svg class="svg-definitions" aria-hidden="true">
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5v15m0-15C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></symbol>
+<symbol id="atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v3"/></symbol>
+</svg>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<aside class="sidebar">
+<a class="brand" href="./"><span class="brand-mark">R<i></i></span><span>RRD<small>학교 안의 모든 기회</small></span></a>
+<div class="nav-caption">MY SCHOOL LIFE</div>
+<nav aria-label="주 메뉴"><button class="nav-item active" id="home"><svg><use href="#grid"/></svg><span>프로그램 모아보기</span></button></nav>
+<div class="sidebar-note"><div class="note-art"><svg><use href="#book"/></svg><span>✦</span></div><strong>작은 관심이<br>새로운 경험으로.</strong><p>나에게 맞는 프로그램을 찾고<br>학교생활을 더 다채롭게 채워요.</p><button class="button" id="sidebar-add"><svg><use href="#plus"/></svg>프로그램 등록</button></div>
+<div class="sidebar-footer"><span class="mini-mark">R</span> 함께 만드는 학교생활</div>
+</aside>
+<div class="app-shell">
+<header class="topbar"><span>우리 학교 프로그램</span><span class="topbar-right"><svg><use href="#spark"/></svg>오늘의 관심, 내일의 가능성</span></header>
+<main id="main" tabindex="-1">
+<section id="browse" aria-labelledby="page-title">
+<div class="page-heading"><div><p class="eyebrow">FIND YOUR NEXT EXPERIENCE</p><h1 id="page-title">나의 다음 경험을 찾아보세요<span class="title-spark">✦</span></h1><p class="page-description">좋아하는 과목부터 새로운 도전까지, 학교 안의 기회를 한곳에.</p></div><button class="button primary" id="add"><svg><use href="#plus"/></svg>프로그램 등록</button></div>
+<div class="welcome-card"><div><span class="welcome-label">조금 더 나다운 학교생활</span><h2>관심 있는 만큼,<br>가능성은 더 넓어지니까.</h2><p>과목과 학년을 골라 나에게 맞는 프로그램을 만나보세요.</p></div><div class="welcome-art" aria-hidden="true"><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><div class="paper-back"></div><div class="paper-front"><div class="paper-header"><span>MY NEXT STEP</span><span>✦</span></div><div class="paper-days"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b></div><div class="paper-cells"><i></i><i></i><i class="selected">15</i><i></i><i></i></div><div class="paper-event"></div><div class="paper-event short"></div><div class="paper-bottom"><svg><use href="#check"/></svg>새로운 경험, 준비 완료</div></div><span class="floating-star">✦</span><div class="floating-book"><svg><use href="#book"/></svg></div></div></div>
+<div id="connection-notice" class="notice" role="status" hidden></div>
+<section class="filter-panel" aria-labelledby="filter-title"><div class="filter-heading"><h2 id="filter-title"><svg><use href="#filter"/></svg>관심 있는 프로그램만 쏙</h2><button id="reset-filters" class="text-button">선택 초기화</button></div><div class="filter-row"><span class="filter-label">대상 학년</span><div class="chip-group" id="grade-filters" role="group" aria-label="대상 학년 다중 선택"></div></div><div class="filter-row"><span class="filter-label">관심 과목</span><div class="chip-group" id="subject-filters" role="group" aria-label="관심 과목 다중 선택"></div></div><p class="filter-hint">학년과 과목은 여러 개 선택할 수 있어요. 선택한 과목 중 하나라도 해당하는 프로그램을 보여드려요.</p></section>
+<div class="view-heading"><div class="result-heading"><h2>프로그램 <span id="count">0</span></h2><p id="filter-summary" aria-live="polite">전체 학년 · 전체 과목</p></div><div class="view-switch" role="group" aria-label="프로그램 보기 방식"><button id="calendar-view" aria-pressed="true"><svg><use href="#calendar"/></svg>캘린더</button><button id="list-view" aria-pressed="false"><svg><use href="#grid"/></svg>목록</button></div></div>
+<div id="load-error" class="error-panel" role="alert" hidden><p>프로그램을 불러오지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.</p><button id="retry" class="button secondary">다시 불러오기</button></div>
+<div id="loading" class="empty-state" role="status">프로그램을 불러오고 있어요.</div>
+<section id="calendar-panel" class="calendar-panel" aria-label="프로그램 기간 캘린더" hidden><div class="calendar-toolbar"><div class="month-control"><h3 id="month-label"></h3><div class="month-buttons"><button id="prev-month" class="icon-button" aria-label="이전 달"><svg><use href="#chevron"/></svg></button><button id="next-month" class="icon-button" aria-label="다음 달"><svg class="rotate"><use href="#chevron"/></svg></button><button id="today" class="today-button">오늘</button></div></div><div class="period-switch" role="group" aria-label="캘린더에 표시할 기간"><button id="application-period" aria-pressed="true">신청 기간</button><button id="activity-period" aria-pressed="false">활동 기간</button></div></div><div class="calendar-key"><span id="calendar-description">신청 시작일부터 마감일까지 이어지는 막대예요.</span><span><i></i>오늘</span></div><div class="calendar-scroll" tabindex="0" aria-label="월간 캘린더. 좁은 화면에서는 좌우로 스크롤할 수 있습니다."><div id="calendar-grid" aria-busy="false"></div></div><div class="calendar-bottom"><span id="calendar-count"></span><span>기간 막대를 누르면 상세 정보를 볼 수 있어요.</span></div><p id="calendar-empty" class="calendar-empty" hidden></p></section>
+<div id="cards" class="program-grid" hidden></div>
+<p class="example-note" id="example-note" hidden>‘예시’ 표시는 화면 확인을 위해 만든 가상 프로그램이에요. 실제 일정과 신청 방법으로 수정해서 사용해 주세요.</p>
+</section>
+<section id="editor" aria-labelledby="editor-title" hidden><button class="back-button" id="back"><svg><use href="#chevron"/></svg>프로그램 목록</button><div class="editor-intro"><p class="eyebrow">SHARE AN OPPORTUNITY</p><h1 id="editor-title">프로그램 등록</h1><p class="page-description">친구들에게 새로운 경험을 소개해 주세요.</p></div><form id="program-form"><div class="form-heading"><h2>프로그램 정보</h2><span><i class="required">*</i> 필수 입력</span></div>
+<label for="title">프로그램명 <span class="required">*</span></label><input id="title" name="title" maxlength="120" placeholder="예) 수학으로 읽는 우리 학교" required>
+<fieldset><legend>관련 과목 <span class="required">*</span><small>여러 개 선택 가능</small></legend><div class="chip-group" id="form-subjects"></div></fieldset><fieldset><legend>대상 학년 <span class="required">*</span><small>여러 개 선택 가능</small></legend><div class="chip-group" id="form-grades"></div></fieldset>
+<div class="form-section-label"><svg><use href="#calendar"/></svg>활동 일정</div><div class="date-fields"><div><label for="activity_start">활동 시작일 <span class="required">*</span></label><input type="date" name="activity_start" id="activity_start" required></div><div><label for="activity_end">활동 종료일 <span class="required">*</span></label><input type="date" name="activity_end" id="activity_end" required></div></div><label for="activity_time">활동 시간·장소</label><input id="activity_time" name="activity_time" maxlength="120" placeholder="예) 14:00~16:00 · 과학실">
+<div class="form-section-label"><svg><use href="#clock"/></svg>신청 기간</div><div class="date-fields"><div><label for="application_start">신청 시작일 <span class="required">*</span></label><input id="application_start" name="application_start" type="date" required></div><div><label for="application_deadline">신청 마감 날짜 및 시간 <span class="required">*</span></label><input id="application_deadline" name="application_deadline" type="datetime-local" required></div></div>
+<label for="application_url">신청 링크 <span class="optional">선택</span></label><input id="application_url" name="application_url" type="url" maxlength="2048" placeholder="링크가 있을 때만 입력해 주세요 (https://)"><label for="application_method">신청 방법·담당 선생님</label><textarea id="application_method" name="application_method" maxlength="500" rows="3" placeholder="예) 점심시간에 과학실로 와서 담당 선생님께 직접 신청해 주세요."></textarea><p class="field-hint">신청 링크가 없다면 신청 방법을 적어 주세요. 링크와 안내를 함께 입력해도 좋아요.</p><label class="example-toggle"><input type="checkbox" id="is_example" name="is_example">예시 프로그램으로 표시</label>
+<p id="form-error" class="form-error" role="alert" hidden></p><div class="form-actions"><button class="button secondary" type="button" id="cancel">취소</button><button class="button primary" type="submit" id="save">저장하기</button></div></form></section>
+<footer class="page-footer"><span><b>RRD</b> 학교 안의 모든 기회</span><span>함께 채우는, 더 다채로운 학교생활.</span></footer>
+</main></div>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="dialog-eyebrow">PROGRAM DETAILS</span><button class="icon-button" id="close-detail" aria-label="상세 정보 닫기"><svg><use href="#close"/></svg></button></div><div id="detail-tags" class="tags"></div><h2 id="detail-title"></h2><dl class="detail-dates"><div><dt>활동 일정</dt><dd id="detail-activity"></dd></div><div><dt>신청 기간</dt><dd id="detail-application"></dd></div><div><dt>대상 학년</dt><dd id="detail-grades"></dd></div></dl><div class="method-box"><h3>신청 방법</h3><p id="detail-method"></p></div><p class="detail-example" id="detail-example" hidden>화면 확인을 위한 가상 예시 프로그램입니다.</p><div class="detail-actions"><button class="button secondary" id="detail-edit"><svg><use href="#pen"/></svg>정보 수정</button><a class="button primary" id="detail-apply" target="_blank" rel="noopener noreferrer">신청 페이지 열기</a></div></dialog>
+<div class="toast" id="toast" role="status" hidden><svg><use href="#check"/></svg><span></span></div>
+<template id="program-template"><article class="program-card"><div class="card-top"><span class="program-icon" aria-hidden="true"><svg><use/></svg></span><button class="edit-button icon-button" aria-label="프로그램 수정"><svg><use href="#pen"/></svg></button></div><div class="tags"></div><h3><button class="card-title"></button></h3><p class="grade-line"></p><dl class="card-dates"><div><dt><svg><use href="#calendar"/></svg>활동 일정</dt><dd class="activity"></dd></div><div><dt><svg><use href="#clock"/></svg>신청 기간</dt><dd class="period"></dd></div></dl><div class="card-method"></div><div class="card-footer"><button class="detail-button button">자세히 보기</button><a class="apply-link" target="_blank" rel="noopener noreferrer">신청하기</a></div></article></template>
+</body></html>
