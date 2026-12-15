@@ -2,65 +2,64 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RRD · 교내 프로그램 통합</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
-  <script defer src="script.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6750d9">
+  <meta name="description" content="학교 안의 새로운 기회. 교내 행사, 교육 프로그램, 대회의 일정과 신청 정보를 한곳에서 확인하세요.">
+  <title>RRD · 교내 프로그램 모아보기</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%236750d9'/%3E%3Ctext x='17' y='47' fill='white' font-family='sans-serif' font-size='42' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./script.js"></script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="calendar" viewBox="0 0 24 24">
-      <rect x="3" y="5" width="18" height="16" rx="2"/>
-      <path d="M7 3v4m10-4v4M3 10h18"/>
-    </symbol>
-    <symbol id="pen" viewBox="0 0 24 24">
-      <path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/>
-    </symbol>
+  <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5v15m0-15C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></symbol>
+    <symbol id="atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   </svg>
-  <main>
-    <section id="browse">
-      <header>
-        <h1>RRD <small>교내 프로그램 통합</small></h1>
-        <button id="add">＋ 프로그램 등록</button>
-      </header>
-      <nav aria-label="프로그램 화면">
-        <button id="home" aria-current="page">홈</button>
-        <button id="list">전체 목록 <span></span></button>
-      </nav>
-      <div id="cards"></div>
-    </section>
-    <section id="editor" hidden>
-      <header>
-        <button id="back" aria-label="돌아가기">←</button>
-        <h2>프로그램 등록</h2>
-      </header>
-      <form>
-        <label><span>프로그램명</span><input name="title" placeholder="예) 교내 AI 활용 경진대회" required pattern=".*\S.*"></label>
-        <label><span>활동 일정</span><input name="activity_date" placeholder="예) 2026.12.28 14:00~16:00" required pattern=".*\S.*"></label>
-        <label><span>신청 시작일</span><input name="application_start" type="date" required></label>
-        <label><span>신청 마감 날짜 및 시간</span><input name="application_deadline" type="datetime-local" required></label>
-        <label><span>신청 링크</span><input name="application_url" type="url" pattern="https?://.+" placeholder="https://" required></label>
-        <p role="alert" hidden>저장할 수 없습니다. 브라우저의 저장 공간과 권한을 확인해 주세요.</p>
-        <footer>
-          <button class="light" type="button" id="cancel">취소</button>
-          <button>저장</button>
-        </footer>
-      </form>
-    </section>
-  </main>
-  <template>
-    <article>
-      <div>
-        <h2></h2>
-        <p><svg aria-hidden="true"><use href="#calendar"/></svg>활동 일정 <span></span></p>
-        <p><svg aria-hidden="true"><use href="#calendar"/></svg>신청 기간 <span></span></p>
-      </div>
-      <aside>
-        <button class="light"><svg aria-hidden="true"><use href="#pen"/></svg>수정</button>
-        <a target="_blank" rel="noopener noreferrer">신청하기 ↗</a>
-      </aside>
-    </article>
-  </template>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="RRD 홈"><span class="brand-mark">R<span></span></span><span>RRD<small>학교 안의 모든 기회</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav aria-label="주 메뉴"><button class="nav-item" id="home" aria-current="page"><svg><use href="#grid"/></svg>프로그램 모아보기</button></nav>
+    <div class="sidebar-note"><svg><use href="#book"/></svg><strong>함께 채우는 학교생활</strong><p>알고 있는 교내 프로그램을<br>친구들에게 소개해 주세요.</p></div>
+    <div class="sidebar-footer">RRD <span>교내 프로그램 통합</span></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><span>교내 프로그램 통합</span><span class="topbar-right"><svg><use href="#spark"/></svg>가능성을 발견하는 공간</span></header>
+    <main id="main" tabindex="-1">
+      <section id="browse" aria-labelledby="page-title">
+        <div class="page-heading"><div><p class="eyebrow">CAMPUS PROGRAMS</p><h1 id="page-title">프로그램 모아보기</h1><p class="page-description">놓치고 싶지 않은 학교 안의 경험, 한곳에서 만나보세요.</p></div><button class="button primary" id="add"><svg><use href="#plus"/></svg>프로그램 등록</button></div>
+        <div class="hero"><div class="hero-copy"><span class="hero-kicker">작은 관심이, 새로운 시작이 되도록</span><h2>나의 다음 경험을<br>발견해 보세요.</h2><p>행사부터 특강, 대회까지.<br>일정을 확인하고 나에게 맞는 프로그램에 참여하세요.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-star star-one">✦</span><span class="art-star star-two">✦</span><div class="art-ticket"><div class="ticket-top"><span>YOUR NEXT EXPERIENCE</span><svg><use href="#spark"/></svg></div><div class="ticket-icon"><svg><use href="#book"/></svg></div><div class="ticket-title">새로운 가능성</div><div class="ticket-line"></div><div class="ticket-bottom"><span>CAMPUS LIFE</span><span>RRD</span></div></div><div class="floating-icon"><svg><use href="#calendar"/></svg></div><div class="floating-check"><svg><use href="#check"/></svg></div></div></div>
+        <div id="connection-notice" class="notice" role="status" hidden></div>
+        <div class="list-heading"><h2>전체 프로그램 <span id="count">0</span></h2><p>일정과 신청 기간을 확인해 주세요</p></div>
+        <div id="load-error" class="error-panel" role="alert" hidden><p id="load-error-text"></p><button id="retry" class="button secondary">다시 불러오기</button></div>
+        <div id="cards" aria-busy="true"><p class="empty-state">프로그램을 불러오고 있어요.</p></div>
+        <div class="list-footnote"><svg><use href="#book"/></svg>신청하기를 누르면 해당 프로그램의 외부 신청 페이지로 이동합니다.</div>
+      </section>
+      <section id="editor" aria-labelledby="editor-title" hidden>
+        <button class="back-button" id="back"><svg><use href="#chevron"/></svg>프로그램 목록</button>
+        <div class="editor-intro"><p class="eyebrow">CAMPUS PROGRAMS</p><h1 id="editor-title">프로그램 등록</h1><p class="page-description" id="editor-description">새로운 기회를 함께 나눠 주세요.</p></div>
+        <div class="editor-layout"><form id="program-form"><div class="form-heading"><h2>프로그램 정보</h2><p><span class="required">*</span> 필수 입력</p></div>
+          <label for="title">프로그램명 <span class="required">*</span></label><input id="title" name="title" maxlength="120" placeholder="예) 교내 AI 활용 경진대회" required>
+          <label for="activity_date">활동 일정 <span class="required">*</span></label><input id="activity_date" name="activity_date" maxlength="200" placeholder="예) 2026.12.28 14:00~16:00" required><p class="field-hint">날짜와 시간을 자유롭게 입력해 주세요.</p>
+          <div class="date-fields"><div><label for="application_start">신청 시작일 <span class="required">*</span></label><input id="application_start" name="application_start" type="date" required></div><div><label for="application_deadline">신청 마감 날짜 및 시간 <span class="required">*</span></label><input id="application_deadline" name="application_deadline" type="datetime-local" required></div></div>
+          <label for="application_url">신청 링크 <span class="required">*</span></label><input id="application_url" name="application_url" type="url" maxlength="2048" placeholder="https://" required><p class="field-hint">프로그램 신청 페이지의 전체 주소를 입력해 주세요.</p>
+          <p id="form-error" class="form-error" role="alert" hidden></p><div class="form-actions"><button class="button secondary" type="button" id="cancel">취소</button><button class="button primary" type="submit" id="save">저장하기</button></div>
+        </form><aside class="editor-help"><span class="help-icon"><svg><use href="#book"/></svg></span><h2>좋은 정보가<br>더 많은 기회로.</h2><p>입력한 정보는 모든 방문자가<br>함께 확인할 수 있어요.</p><div></div><p>저장하기 전에 활동 일정과<br>신청 마감 시간, 신청 링크를<br>한 번 더 확인해 주세요.</p></aside></div>
+      </section>
+      <footer class="page-footer"><span>RRD <span>교내 프로그램 통합</span></span><span>우리의 학교생활을 조금 더 풍성하게.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" hidden><svg><use href="#check"/></svg><span></span></div>
+  <template id="program-template"><article class="program-card"><div class="program-icon" aria-hidden="true"><svg><use/></svg></div><div class="program-content"><h3></h3><dl><div><dt><svg><use href="#calendar"/></svg>활동 일정</dt><dd class="activity"></dd></div><div><dt><svg><use href="#clock"/></svg>신청 기간</dt><dd class="period"></dd></div></dl></div><div class="card-actions"><button class="edit-button"><svg><use href="#pen"/></svg>수정</button><a class="button apply-button" target="_blank" rel="noopener noreferrer">신청하기</a></div></article></template>
 </body>
 </html>
